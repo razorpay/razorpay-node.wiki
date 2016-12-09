@@ -174,6 +174,17 @@ instance.payments.all({
 | order_id* | string | The id of the order to be retrieved |
 
 
+#### `instance.orders.fetchPayments(order_id)`
+
+> Fetches an order's payments
+
+**Parameters**
+
+| Name     | Type   | Description                         |
+|----------|--------|-------------------------------------|
+| order_id* | string | The id of the order to be retrieved |
+
+
 --
 
 ### Customers
