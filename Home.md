@@ -263,3 +263,60 @@ instance.payments.all({
 | customer_id*   | string   | The id of the customer whose card token has to be deleted |
 | token_id*      | string   | The id of the token to be deleted                         |
 
+--
+
+### Transfers
+
+#### `instance.transfers.all({params})`
+> Fetch all transfers
+
+**Parameters**
+
+| Name           | Type     | Description                                                     |
+|----------------|----------|-----------------------------------------------------------------|
+| payment_id     | string   | If sent in params, fetches all transfers created on the payment |
+
+#### `instance.transfers.fetch(transfer_id)`
+> Fetch transfer by ID
+
+**Parameters**
+
+| Name           | Type     | Description                                               |
+|----------------|----------|-----------------------------------------------------------|
+| transfer_id*   | string   | The id of the transfer to be fetched                      |
+
+#### `instance.transfers.edit(transfer_id, {on_hold, on_hold_until, notes})`
+> Edit transfer attributes
+
+**Parameters**
+
+| Name         | Type        | Description                                 |
+|--------------|-------------|---------------------------------------------|
+| transfer_id* | string      | The id of the transfer to be edited         |
+| on_hold      | boolean     | Transfer on hold status                     |
+| on_hold_until| integer     | Transfer settlement on hold until time      |
+| notes        | object      | A key-value pair                            |
+
+#### `instance.transfers.create({params})`
+> Create a new direct transfer
+
+#### `instance.payments.transfer(payment_id, {params})`
+> Create a transfer from a payment
+
+**Parameters**
+
+| Name           | Type     | Description                                               |
+|----------------|----------|-----------------------------------------------------------|
+| payment_id*    | string   | The id of the payment to be transferred                   |
+
+#### `instance.transfers.reverse(transfer_id, {amount, currency, notes})`
+> Reverse a transfer
+
+**Parameters**
+
+| Name           | Type     | Description                                               |
+|----------------|----------|-----------------------------------------------------------|
+| transfer_id*   | string   | The id of the transfer to be reversed                     |
+| amount*        | integer  | Amount to reverse                                         |
+| currency*      | string   | Currency code                                             |
+| notes          | object   | A key-value pair                                          |
