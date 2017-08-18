@@ -320,3 +320,45 @@ instance.payments.all({
 | amount*        | integer  | Amount to reverse                                         |
 | currency*      | string   | Currency code                                             |
 | notes          | object   | A key-value pair                                          |
+
+### Virtual Accounts
+
+#### `instance.virtualAcccounts.all({params})`
+> Fetch all Virtual Accounts
+
+**Parameters**
+
+| Name       | Type      | Description                                                  |
+|------------|-----------|--------------------------------------------------------------|
+| from       | timestamp | timestamp after which the Virtual Accounts were created      |
+| to         | timestamp | timestamp before which the Virtual Accounts were created     |
+| count      | integer   | number of Virtual Accounts to fetch (default: 10)            |
+| skip       | integer   | number of Virtual Accounts to be skipped (default: 0)        |
+
+#### `instance.virtualAcccounts.fetch(virtualAccountId)`
+> Fetch a Virtual Account by ID
+
+**Parameters**
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| virtualAccountId*   | string   | The id of the Virtual Account to be fetched               |
+
+#### `instance.virtualAcccounts.create({params})`
+> Create a Virtual Account
+
+**Parameters**
+
+| Name                | Type     | Description                                                              |
+|---------------------|----------|--------------------------------------------------------------------------|
+| receiver_types      | array    | Array that defines what receivers are available for this Virtual Account |              | description         | string   | Description for this Virtual Account                                     |
+| notes               | object   | A key-value pair                                                         |
+
+#### `instance.virtualAcccounts.close(virtualAccountId)`
+> Close a Virtual Account
+
+**Parameters**
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| virtualAccountId*   | string   | The id of the Virtual Account to be closed                |
