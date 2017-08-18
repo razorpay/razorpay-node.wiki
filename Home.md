@@ -323,7 +323,7 @@ instance.payments.all({
 
 ### Virtual Accounts
 
-#### `instance.virtualAcccounts.all({params})`
+#### `instance.virtualAccounts.all({params})`
 > Fetch all Virtual Accounts
 
 **Parameters**
@@ -335,7 +335,7 @@ instance.payments.all({
 | count      | integer   | number of Virtual Accounts to fetch (default: 10)            |
 | skip       | integer   | number of Virtual Accounts to be skipped (default: 0)        |
 
-#### `instance.virtualAcccounts.fetch(virtualAccountId)`
+#### `instance.virtualAccounts.fetch(virtualAccountId)`
 > Fetch a Virtual Account by ID
 
 **Parameters**
@@ -344,7 +344,7 @@ instance.payments.all({
 |---------------------|----------|-----------------------------------------------------------|
 | virtualAccountId*   | string   | The id of the Virtual Account to be fetched               |
 
-#### `instance.virtualAcccounts.create({params})`
+#### `instance.virtualAccounts.create({params})`
 > Create a Virtual Account
 
 **Parameters**
@@ -354,7 +354,7 @@ instance.payments.all({
 | receiver_types      | array    | Array that defines what receivers are available for this Virtual Account |              | description         | string   | Description for this Virtual Account                                     |
 | notes               | object   | A key-value pair                                                         |
 
-#### `instance.virtualAcccounts.close(virtualAccountId)`
+#### `instance.virtualAccounts.close(virtualAccountId)`
 > Close a Virtual Account
 
 **Parameters**
