@@ -362,3 +362,76 @@ instance.payments.all({
 | Name                | Type     | Description                                               |
 |---------------------|----------|-----------------------------------------------------------|
 | virtualAccountId*   | string   | The id of the Virtual Account to be closed                |
+
+### Invoices
+Invoice entity gets used for both Payment Links and Invoices system.
+Few of the methods are only meaningful for Invoices system and
+calling those for against/for a Payment Link would throw
+Bad request error.
+
+For Payment Links , please pass `type` as `link` for creation, updation and search APIs
+
+#### `instance.invoices.create(params)`
+> Creates invoice of any type(invoice|link|ecod)
+
+**Parameters**
+
+All the parameters mentioned in the [API Reference](https://razorpay.com/docs/invoices/api/#creating-an-invoice) are supported
+
+#### `instance.invoices.edit(params)`
+> Patches given invoice with new attributes
+
+**Parameters**
+
+Please Refer  [API Reference](https://razorpay.com/docs/invoices/api/#updating-an-invoice)
+
+#### `instance.invoices.issue(invoiceId)`
+> Issues drafted invoice
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| invoiceId*          | string   | The id of the Invoice to be Issued                        |
+
+#### `instance.invoices.delete(invoiceId)`
+> Deletes drafted invoice
+
+**Parameters**
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| invoiceId*          | string   | The id of the Invoice to be Deleted                       |
+
+#### `instance.invoices.cancel(invoiceId)`
+> Cancels issued invoice
+
+**Parameters**
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| invoiceId*          | string   | The id of the Invoice to be Cancelled                     |
+
+### `instance.invoices.fetch(invoiceId)`
+> Fetches invoice entity with given id
+
+**Parameters**
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| invoiceId*          | string   | The id of the Invoice to be Fetched                       |
+
+#### `instance.invoices.all(params)`
+> Fetches multiple invoices with given query options
+
+**Parameters**
+
+All the parameters mentioned in the [API Reference](https://razorpay.com/docs/invoices/api/#fetching-multiple-invoices)
+
+#### `instance.invoices.notifyBy(invoiceId, medium)`
+> Send/re-send notification for invoice by given medium
+
+**Parameters**
+
+| Name                | Type     | Description                                                       |
+|---------------------|----------|-------------------------------------------------------------------|
+| invoiceId*          | string   | The id of the Invoice                                             |
+| medium*             | string   | `sms`/`email` , Medium through which notification should be sent. |
