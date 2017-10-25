@@ -99,6 +99,17 @@ instance.payments.all({
 | amount      | integer | The amount to be refunded (in paise) |
 | notes       | object  | A key-value pair                     |
 
+
+#### `instance.payments.bankTransfer(paymentId)`
+
+> Retrieves additional details about a payment which is a Bank Transfer 
+
+**Parameters**
+
+| Name       | Type   | Description                       |
+|------------|--------|-----------------------------------|
+| payment_id* | string | Id of the payment to be retrieved|
+
 --
 
 ### Refunds
@@ -363,6 +374,20 @@ instance.payments.all({
 |---------------------|----------|-----------------------------------------------------------|
 | virtualAccountId*   | string   | The id of the Virtual Account to be closed                |
 
+#### `instance.virtualAccounts.fetchPayments(virtualAccountId)`
+
+> Fetches payments for the given Virtual Account
+
+**Parameters**
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| virtualAccountId*   | string   | The id of the Virtual Account to be closed                |
+
+to get extra details about the payment, use `payments.bankTransfer` api
+
+--
+
 ### Invoices
 Invoice entity gets used for both Payment Links and Invoices system.
 Few of the methods are only meaningful for Invoices system and
@@ -372,6 +397,7 @@ Bad request error.
 For Payment Links , please pass `type` as `link` for creation, updation and search APIs
 
 #### `instance.invoices.create(params)`
+
 > Creates invoice of any type(invoice|link|ecod)
 
 **Parameters**
@@ -379,6 +405,7 @@ For Payment Links , please pass `type` as `link` for creation, updation and sear
 All the parameters mentioned in the [API Reference](https://razorpay.com/docs/invoices/api/#creating-an-invoice) are supported
 
 #### `instance.invoices.edit(params)`
+
 > Patches given invoice with new attributes
 
 **Parameters**
@@ -386,6 +413,7 @@ All the parameters mentioned in the [API Reference](https://razorpay.com/docs/in
 Please Refer  [API Reference](https://razorpay.com/docs/invoices/api/#updating-an-invoice)
 
 #### `instance.invoices.issue(invoiceId)`
+
 > Issues drafted invoice
 
 | Name                | Type     | Description                                               |
@@ -393,6 +421,7 @@ Please Refer  [API Reference](https://razorpay.com/docs/invoices/api/#updating-a
 | invoiceId*          | string   | The id of the Invoice to be Issued                        |
 
 #### `instance.invoices.delete(invoiceId)`
+
 > Deletes drafted invoice
 
 **Parameters**
@@ -402,6 +431,7 @@ Please Refer  [API Reference](https://razorpay.com/docs/invoices/api/#updating-a
 | invoiceId*          | string   | The id of the Invoice to be Deleted                       |
 
 #### `instance.invoices.cancel(invoiceId)`
+
 > Cancels issued invoice
 
 **Parameters**
@@ -411,6 +441,7 @@ Please Refer  [API Reference](https://razorpay.com/docs/invoices/api/#updating-a
 | invoiceId*          | string   | The id of the Invoice to be Cancelled                     |
 
 ### `instance.invoices.fetch(invoiceId)`
+
 > Fetches invoice entity with given id
 
 **Parameters**
@@ -420,6 +451,7 @@ Please Refer  [API Reference](https://razorpay.com/docs/invoices/api/#updating-a
 | invoiceId*          | string   | The id of the Invoice to be Fetched                       |
 
 #### `instance.invoices.all(params)`
+
 > Fetches multiple invoices with given query options
 
 **Parameters**
@@ -427,6 +459,7 @@ Please Refer  [API Reference](https://razorpay.com/docs/invoices/api/#updating-a
 All the parameters mentioned in the [API Reference](https://razorpay.com/docs/invoices/api/#fetching-multiple-invoices)
 
 #### `instance.invoices.notifyBy(invoiceId, medium)`
+
 > Send/re-send notification for invoice by given medium
 
 **Parameters**
@@ -435,3 +468,103 @@ All the parameters mentioned in the [API Reference](https://razorpay.com/docs/in
 |---------------------|----------|-------------------------------------------------------------------|
 | invoiceId*          | string   | The id of the Invoice                                             |
 | medium*             | string   | `sms`/`email` , Medium through which notification should be sent. |
+
+--
+
+### Plans
+
+### `instance.plans.create(params)`
+
+> Create a plan with given params
+
+**Parameters**
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| params              | object   | All keys listed here https://razorpay.com/docs/subscriptions/api/ are supported|
+
+#### `instance.plans.fetch(planId)`
+
+> Fetches plan details given Plan Id
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| planId*             | string   | The id of the Plan to be Fetched.                         |
+
+#### `instance.plans.all(params)`
+
+> Fetches all plans with given params
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| params              | object   | All keys listed here https://razorpay.com/docs/subscriptions/api/ are supported|
+
+--
+
+### Subscriptions
+Subscriptions allow you to charge a customer's card on a recurring basis. A subscription ties a customer to a particular plan you've created.
+
+#### `instance.subscriptions.create(params)`
+
+> Create Subscription with the given params
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| params              | object   | All keys listed here https://razorpay.com/docs/subscriptions/api/ are supported|
+
+#### `instance.subscriptions.fetch(subscriptionId)`
+
+> Fetch a Subscription given Subcription ID
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| subscriptionId*     | string   | The id of the Subscription to be Fetched.                 |
+
+#### `instance.subscriptions.all(params)`
+
+> Get all Subscriptions
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| params              | object   | All keys listed here https://razorpay.com/docs/subscriptions/api/ are supported|
+
+#### `instance.subscriptions.cancel(subscriptionId, cancelAtCycleEnd)`
+
+> Cancel a subscription given id and optional cancelAtCycleEnd
+
+| Name                | Type     | Description                                                           |
+|---------------------|----------|-----------------------------------------------------------------------|
+| subscriptionId*     | string   | The id of the Subscription to be Fetched.                             |
+| cancelAtCycleEnd    | boolean. | by default its `false`. for more info refer https://razorpay.com/docs/subscriptions/api/#cancelling-a-subscription                                   |
+
+#### `instance.subscriptions.createAddon(subscriptionId, params)`
+
+> Creates addon for the given subscription with the given params
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| subscriptionId*     | string   | The id of the Subscription to be Fetched.                 |
+| params              | object   | All parameters listed here https://razorpay.com/docs/subscriptions/api/#entity__     are supported                      |
+
+--
+
+### Addon
+To create an addon, use `subscriptions.createAddon` api
+
+#### `instance.addons.fetch(addonId)`
+
+> Fetches addon given addon id
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| addonId*            | string   | The id of the Addon to be Fetched.                        |
+
+#### `instance.addons.delete(addonId)`
+
+> Deletes addon given addon id
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| addonId*            | string   | The id of the Addon to be Fetched.                        |
+
+-- 
