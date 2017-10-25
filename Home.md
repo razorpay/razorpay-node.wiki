@@ -548,7 +548,7 @@ Subscriptions allow you to charge a customer's card on a recurring basis. A subs
 
 --
 
-### Addon
+### Addons
 To create an addon, use `subscriptions.createAddon` api
 
 #### `instance.addons.fetch(addonId)`
