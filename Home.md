@@ -568,3 +568,18 @@ To create an addon, use `subscriptions.createAddon` api
 | addonId*            | string   | The id of the Addon to be Fetched.                        |
 
 -- 
+
+### Webhooks
+Razorpay Webhooks
+
+#### `Razorpay.validateWebhookSignature(body, signature, secret)`
+
+> To validate Webhook signature, use the static method `Razorpay.validateWebhookSignature`
+
+| Name                | Type     | Description                                               |
+|---------------------|----------|-----------------------------------------------------------|
+| body*               | string   | The raw response body                                     |
+| signature*          | string   | The signature sent in response Header `X-Razorpay-Header` |
+| secret*             | string   | The secret you used when creating the webhook on dashboard|
+
+-- 
