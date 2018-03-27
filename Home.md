@@ -578,8 +578,8 @@ Razorpay Webhooks
 
 | Name                | Type     | Description                                               |
 |---------------------|----------|-----------------------------------------------------------|
-| body*               | string   | The raw response body                                     |
-| signature*          | string   | The signature sent in response Header `X-Razorpay-Header` |
+| body*               | string   | The raw request body                                      |
+| signature*          | string   | The signature sent in request Header `X-Razorpay-Header`  |
 | secret*             | string   | The secret you used when creating the webhook on dashboard|
 
 > Sample Code
