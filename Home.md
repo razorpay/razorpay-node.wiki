@@ -582,4 +582,46 @@ Razorpay Webhooks
 | signature*          | string   | The signature sent in response Header `X-Razorpay-Header` |
 | secret*             | string   | The secret you used when creating the webhook on dashboard|
 
+> Sample Code
+```
+const http = require('http'),
+      razorpay = require("razorpay");
+
+const mySecret = "123456";
+
+const server = http.createServer((req, res) => {
+
+  let reqBody   = "",
+      signature = req.headers["x-razorpay-header"];
+
+  req.on("data", (data) => {
+
+    reqBody += data;
+  });
+
+  req.on("end", (data) => {
+
+    console.log("is signature valid");
+    console.log(razorpay.validateWebhookSignature(reqBody, signature, mySecret));
+  });
+});
+
+server.listen(8000);
+
+/*
+ * tested with following values
+ * req body: {"a":1,"b":2,"c":{"d":3}}
+ * signature: "2fe04e22977002e6c7cb553adab8b460cb9e2a4970d5953cb27a8472752e3bbc"
+ * secret: "123456"
+ */
+
+ /*
+   curl -X POST \
+     http://localhost:8000/ \
+     -H 'Cache-Control: no-cache' \
+     -H 'Content-Type: application/json' \
+     -H 'X-Razorpay-Header: 2fe04e22977002e6c7cb553adab8b460cb9e2a4970d5953cb27a8472752e3bbc' \
+     -d '{"a":1,"b":2,"c":{"d":3}}'
+*/
+```
 -- 
