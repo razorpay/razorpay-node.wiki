@@ -582,7 +582,7 @@ Razorpay Webhooks
 | signature*          | string   | The signature sent in request Header `X-Razorpay-Header`  |
 | secret*             | string   | The secret you used when creating the webhook on dashboard|
 
-> Sample Code
+> Sample Code using node http module
 ```
 const http = require('http'),
       razorpay = require("razorpay");
