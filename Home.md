@@ -592,7 +592,7 @@ const mySecret = "123456";
 const server = http.createServer((req, res) => {
 
   let reqBody   = "",
-      signature = req.headers["x-razorpay-header"];
+      signature = req.headers["x-razorpay-signature"];
 
   req.on("data", (data) => {
 
@@ -620,7 +620,7 @@ server.listen(8000);
      http://localhost:8000/ \
      -H 'Cache-Control: no-cache' \
      -H 'Content-Type: application/json' \
-     -H 'X-Razorpay-Header: 2fe04e22977002e6c7cb553adab8b460cb9e2a4970d5953cb27a8472752e3bbc' \
+     -H 'X-Razorpay-Signature: 2fe04e22977002e6c7cb553adab8b460cb9e2a4970d5953cb27a8472752e3bbc' \
      -d '{"a":1,"b":2,"c":{"d":3}}'
 */
 ```
