@@ -625,3 +625,19 @@ server.listen(8000);
 */
 ```
 -- 
+
+### Partner Account
+If you have a Partner account , In order to authenticate and use the api as a particular merchant , please pass an extra header `X-Razorpay-Account` and value `acc_<account num>` 
+
+Example:
+```
+var instance = new Razorpay({
+  key_id: '<your_partner_key>',
+  key_secret: '<your_partner_secret>',
+  headers: {
+    "X-Razorpay-Account": "<merchant_account_num>"
+  }
+});
+
+instance.orders.all().then(console.log).catch(console.error);
+```
