@@ -627,7 +627,7 @@ server.listen(8000);
 -- 
 
 ### Partner Account
-If you have a Partner account , In order to authenticate and use the api as a particular merchant , please pass an extra header `X-Razorpay-Account` and value `acc_<account num>` 
+If you have a Partner account. In order to authenticate and use the api as a particular merchant , please pass an extra header `X-Razorpay-Account` and value `acc_<account num>` 
 
 Example:
 ```
