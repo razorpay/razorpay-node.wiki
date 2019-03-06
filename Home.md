@@ -76,7 +76,7 @@ instance.payments.all({
 | payment_id* | string | Id of the payment to be retrieved |
 
 
-#### `instance.payments.capture(payment_id, amount)`
+#### `instance.payments.capture(payment_id, amount, currency)`
 
 > Capture a payment.
 
@@ -86,6 +86,7 @@ instance.payments.all({
 |-----------|---------|--------------------------------------------------------------------------------|
 | paymentId* | string  | Id of the payment to capture                                                   |
 | amount*    | integer | The amount to be captured (should be equal to the authorized amount, in paise) |
+| currency   | string  | The currency of the payment (defaults to INR)                                  |
 
 #### `instance.payments.refund(payment_id, {amount, notes})`
 
